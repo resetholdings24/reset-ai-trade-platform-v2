@@ -89,7 +89,7 @@ export function AccountPanel() {
           <p className="text-xs text-muted break-all">{user.primaryEmail}</p>
         ) : null}
         <p className="mt-2 text-[11px] leading-relaxed text-subtle">
-          Saving your results to your account isn't switched on yet — your progress still clears when you reload.
+          Your results are saved to your account automatically.
         </p>
         {error ? (
           <p role="alert" className="mt-2 text-xs text-status-red">
