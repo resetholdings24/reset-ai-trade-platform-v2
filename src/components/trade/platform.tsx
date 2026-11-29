@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { askGrok } from "@/lib/ai/ask-grok";
 import { useSavedProgress } from "@/lib/app-data/use-saved-progress";
+import { CapabilityCard } from "@/components/trade/capability-card";
 import { applyAssessment, routeQuery, type AssessmentState } from "@/lib/trade/engine";
 import { nextDimension } from "@/lib/trade/assessment";
 import { isBSCEvaluationStart, nextDomain } from "@/lib/trade/bsc-evaluation";
@@ -2173,6 +2174,7 @@ function MessageView({
             </div>
           ))}
         </div>
+                <CapabilityCard domains={r.domains} />
         <h3 className="mt-5 text-sm font-medium">Recommendations</h3>
         <ul className="mt-2 space-y-2 text-sm leading-relaxed">
           {r.recommendations.map((rec) => (
