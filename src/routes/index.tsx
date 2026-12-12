@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TradePlatform } from "@/components/trade/platform";
+import { Today } from "@/components/trade/today";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  return <TradePlatform />;
+  return <Today />;
 }
