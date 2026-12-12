@@ -1,3 +1,4 @@
+import { assessCapability } from "./capability-level.ts";
 import type { BSCEvaluationResult } from "./types";
 
 // The BSC Technical Specification v2.0 names the component "FIS-RESET 5-Phase
@@ -79,7 +80,8 @@ export function isPathwayRequest(q: string) {
 
 export function getPathwayPhases(lastResult: BSCEvaluationResult | null): PathwayPhase[] {
   const hasEvaluation = lastResult !== null;
-  const isEligibleForCertificate = lastResult != null && (lastResult.rating === "Bankable" || lastResult.rating === "Strong");
+   const capability = lastResult ? assessCapability(lastResult.domains) : null;
+  const isEligibleForCertificate = capability?.certificationReady === true;
 
   const interventionItems = lastResult
     ? lastResult.domains
@@ -117,7 +119,7 @@ export function getPathwayPhases(lastResult: BSCEvaluationResult | null): Pathwa
       description: "Progress tracked over 3–6 months, with independent verification of improvement.",
       status: "locked",
       detail:
-        "Requires a persistent account and ongoing data over time — not something a single session can demonstrate. This phase needs real backend infrastructure to build.",
+        "Progress is tracked over 3–6 months with independent verification. Your results are now saved to your account, but monitoring still needs repeated evaluations over time and an independent verification process.",
     },
     {
       key: "certificate",
@@ -127,8 +129,8 @@ export function getPathwayPhases(lastResult: BSCEvaluationResult | null): Pathwa
       detail: !hasEvaluation
         ? "Unlocks once you complete Phase 1."
         : isEligibleForCertificate
-          ? "Your current rating meets the threshold for certification eligibility. Actual issuance requires the monitoring phase and RESET's real certification process."
-          : "Reach a \"Bankable\" or \"Strong\" rating to become eligible.",
+          ? " Your capability meets the certification rule: an average of 3.0 or higher, Financial Capability of at least 3, and no domain below 2. Actual issuance requires the monitoring phase and RESET's real certification process."
+        : `Not yet eligible for certification. ${capability?.blockers.join(" ") ?? ""}`,
     },
     {
       key: "matching",

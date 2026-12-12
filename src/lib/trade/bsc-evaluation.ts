@@ -65,11 +65,11 @@ export function scoreEvaluation(answers: Record<string, number>): BSCEvaluationR
   if (total >= 80) {
     rating = "Strong";
     message =
-      "Your business shows strong bankability across most domains. You are well-positioned to enter the AI Financial Matching Engine once formally certified.";
+"Your business shows strong bankability across most domains on average. The capability level below shows what formal certification still requires.";
   } else if (total >= 60) {
     rating = "Bankable";
     message =
-      "Your business meets a reasonable bankability standard. Some domains would benefit from further strengthening before certification.";
+ "Your business meets a reasonable bankability standard. Some domains would benefit from further strengthening before certification.";
   } else if (total >= 40) {
     rating = "Developing";
     message =
