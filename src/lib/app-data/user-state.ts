@@ -8,7 +8,8 @@ export const USER_STATE_KEYS = [
   "adoptedTools",
   "completedCourses",
   "businessProfile",
-  "listings",
+    "listings",
+  "procurementProfile",
 ] as const;
 
 const MAX_JSON_CHARS = 100_000;

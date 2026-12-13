@@ -152,7 +152,16 @@ export function Today() {
             </Card>
           </>
         ) : null}
-
+        {user ? (
+          <Card label="Procurement readiness">
+            <p className="text-sm leading-relaxed text-muted">
+              See your procurement tier and exactly what it takes to reach the next one.
+            </p>
+            <a href="/procurement" className={`${linkClass} mt-4`}>
+              Open procurement tier
+            </a>
+          </Card>
+        ) : null}
         {user ? (
           <Card label="Have a question?">
             <a href="/ask" className={linkClass}>
