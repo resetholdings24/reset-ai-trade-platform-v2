@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { AccountPanel } from "@/components/auth/account-panel";
 import { loadUserState } from "@/lib/app-data/user-state";
 import { assessCapability } from "@/lib/trade/capability-level";
 import type { BSCEvaluationResult } from "@/lib/trade/types";
@@ -74,9 +75,9 @@ export function Today() {
               Sign in to save your progress and see exactly where you stand and what to do next. Everything starts
               from where you are today.
             </p>
-            <a href="/ask" className={`${linkClass} mt-4`}>
-              Continue to sign in
-            </a>
+                       <div className="mt-4">
+              <AccountPanel />
+            </div>
           </Card>
         ) : null}
 
@@ -160,6 +161,11 @@ export function Today() {
           </Card>
         ) : null}
       </div>
+          {user ? (
+        <div className="mt-4 rounded-xl border border-border bg-surface p-4">
+          <AccountPanel />
+        </div>
+      ) : null}
     </main>
   );
 }

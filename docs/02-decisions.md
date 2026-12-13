@@ -17,6 +17,7 @@
 | D13 | No other domain below 2 | One failing area must not hide behind a high average | Confirmed |
 | D14 | Build adults first; youth mode only after safeguards are designed and legally reviewed | Children need stricter rules | Proposed |
 | D15 | Rules must be explainable, auditable and verifiable so lenders want to adopt the credential | Trust is what makes the certificate valuable | Principle |
+| D16 | Product name: RESET Sustainable Small Business Support (shown as "RESET" with the full name beneath). Trade is one pathway of several. Home screen is "Today"; chat moved to /ask | Chat-first home is intimidating; progress should be the first thing seen | Confirmed |
 
 ## Score bands (BSC v2.0 ratings on the 1 to 5 domain average)
 Below 2.0 Not Ready (level 1). 2.0 to 2.99 Developing (level 2). 3.0 to 3.99 Bankable (level 3). 4.0 and above Strong (level 4). The code scores 0 to 100 (average times 20) with cuts at 40, 60 and 80, which is the same thing.
