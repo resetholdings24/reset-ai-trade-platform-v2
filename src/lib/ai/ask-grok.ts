@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { AGENTS } from "@/lib/trade/knowledge";
 import type { AgentId } from "@/lib/trade/types";
 import { authMiddleware } from "@/lib/auth/middleware";
+import { askSchema } from "./ask-schema";
+import { takeDailyAllowance } from "./usage-limit";
 
 const PERSONAS: Record<AgentId, string> = {
   guidance:
@@ -16,13 +18,21 @@ const PERSONAS: Record<AgentId, string> = {
 
 export const askGrok = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((input: { query: string; agent: AgentId; history: { role: string; content: string }[] }) => input)
-  .handler(async ({ data }) => {
+  .validator((input: unknown) => askSchema.parse(input))
+  .handler(async ({ data, context }) => {
     const apiKey = process.env.XAI_API_KEY;
     if (!apiKey) {
       return {
         ok: false as const,
         text: "Live AI replies are not available in this environment. Use the six structured tools in the sidebar — Export Readiness, EPA, Market Access, Export Finance, Procurement, and Trade Agreements — for immediate guidance.",
+      };
+    }
+
+    const allowance = await takeDailyAllowance(context.userId);
+    if (!allowance.allowed) {
+      return {
+        ok: false as const,
+        text: `You have reached today's limit of ${allowance.limit} advisor questions. It resets at midnight. The structured tools — export readiness, EPA, market access, export finance, procurement, and trade agreements — are still available.`,
       };
     }
 
