@@ -20,6 +20,9 @@
 | D16 | Product name: RESET Sustainable Small Business Support (shown as "RESET" with the full name beneath). Trade is one pathway of several. Home screen is "Today"; chat moved to /ask | Chat-first home is intimidating; progress should be the first thing seen | Confirmed |
 | D17 | Procurement tier: weights from the specification (15/20/20/20/15/10). Score cut-offs of 40, 60 and 80 for Tiers 2, 3 and 4 are proposals. Gates: Tier 2 needs registration and a tax certificate; Tier 3 needs BSC level 3 or more and 2 contracts; Tier 4 needs the full BSC certification rule and 5 contracts. Tier is the lower of score tier and gate tier | The specification gives weights and progression requirements but no cut-offs | Proposed: confirm or change |
 | D18 | Procurement inputs are self-declared and not checked against any registry | No registry integration exists | In force; shown on the page |
+| D19 | Export readiness: the existing five-dimension assessment keeps its Green/Amber/Red rating. A common level 1 to 4 is derived from it: 35, 50 and 75 are score cut-offs (proposals). Export-Ready also needs Financial Readiness of at least 3 and no dimension below 2 | The specification defines four ratings; the prototype had three and no gate | Proposed: confirm or change |
+| D20 | Advisor chat limited to 20 live AI questions per signed-in user per day (Jamaica time), counted atomically in Neon, configurable with AI_DAILY_LIMIT. Requests are validated before reaching the model. Built-in answers and structured tools are never counted | Protects credits and the platform from abuse before any users are invited | In force |
+
 ## Score bands (BSC v2.0 ratings on the 1 to 5 domain average)
 Below 2.0 Not Ready (level 1). 2.0 to 2.99 Developing (level 2). 3.0 to 3.99 Bankable (level 3). 4.0 and above Strong (level 4). The code scores 0 to 100 (average times 20) with cuts at 40, 60 and 80, which is the same thing.
 

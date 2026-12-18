@@ -162,8 +162,18 @@ export function Today() {
             </a>
           </Card>
         ) : null}
+                {user ? (
+          <Card label="Skills">
+            <p className="text-sm leading-relaxed text-muted">
+              Plan your learning path and build your digital confidence.
+            </p>
+            <a href="/skills" className={`${linkClass} mt-4`}>
+              Open my skills path
+            </a>
+          </Card>
+        ) : null}
         {user ? (
-          <Card label="Have a question?">
+      <Card label="Have a question?">
             <a href="/ask" className={linkClass}>
               Ask anything
             </a>
