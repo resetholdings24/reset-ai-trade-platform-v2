@@ -3,6 +3,8 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { loadUserState, saveUserState } from "@/lib/app-data/user-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { TedFeed } from "@/components/trade/ted-feed";
+import { MdbFeed } from "@/components/trade/mdb-feed";
 import { assessProcurementTier, EMPTY_PROFILE, type ProcurementProfile } from "@/lib/trade/procurement-tier";
 import type { BSCEvaluationResult } from "@/lib/trade/types";
 
@@ -55,6 +57,7 @@ export function ProcurementPage() {
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [showTenders, setShowTenders] = useState(false);
 
   useEffect(() => {
     if (!userId) {
@@ -254,6 +257,23 @@ export function ProcurementPage() {
               {status === "saved" ? <span className="text-sm text-muted">Saved.</span> : null}
               {status === "error" ? <span className="text-sm text-status-red">Could not save. Try again.</span> : null}
             </div>
+
+            <Card label="Live tenders">
+              <p className="text-sm text-muted">
+                Open notices from the EU (TED) and the World Bank, IDB and CDB. They load only when you ask,
+                because each one calls an outside service.
+              </p>
+              {showTenders ? (
+                <div className="mt-4 space-y-4">
+                  <MdbFeed />
+                  <TedFeed />
+                </div>
+              ) : (
+                <Button type="button" className="mt-3" onClick={() => setShowTenders(true)}>
+                  Show live tenders
+                </Button>
+              )}
+            </Card>
 
             <p className="text-xs leading-relaxed text-subtle">
               This tier is based on what you tell us. It is not yet checked against company registries or tax
